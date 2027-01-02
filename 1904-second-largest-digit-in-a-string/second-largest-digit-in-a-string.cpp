@@ -1,18 +1,18 @@
 class Solution {
 public:
     int secondHighest(string s) {
-       int max=-1;
-       int smax=-1;
+       vector<int>ans(10,0);
        for(auto i:s){
            if(i>='0' and i<='9'){
             int x=(i-'0');
-            if(x>max){
-                (smax!=max)&&(smax=max);
-                max=x;
-            }else if(x>smax and x<max){
-                smax=x;
-            }}
-       } 
-       return smax;
+            ans[x]=1;
+           }
+       }
+       int count=0; 
+       for(int i=9;i>=0;i--){
+        if(ans[i]>0)count++;
+        if(count==2)return i;
+       }
+       return -1;
     }
 };
